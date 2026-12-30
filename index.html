@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understanding the EU as a Foreign Actor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0b1a5b;
+    --ink: #111111;
+    --muted: #555555;
+    --rule: #8a8a8a;
+    --rule-light: #dddddd;
+    --placeholder: #e8e9ee;
+    --bg: #ffffff;
+    --serif-display: "Playfair Display", Georgia, "Times New Roman", serif;
+    --serif-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--serif-body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  a { color: var(--navy); text-decoration: underline; text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+
+  /* ---------- Page frame ---------- */
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- Masthead ---------- */
+  .topline {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 14px;
+    font-family: var(--sans);
+    font-size: 0.6875rem;
+    color: var(--muted);
+  }
+
+  .masthead { text-align: center; padding: 14px 0 12px; }
+
+  .masthead h1 {
+    margin: 0;
+    font-family: var(--serif-display);
+    font-weight: 700;
+    font-size: clamp(1.7rem, 4.4vw, 2.6rem);
+    line-height: 1.15;
+    color: var(--navy);
+    letter-spacing: -0.005em;
+  }
+
+  .masthead .tagline {
+    margin: 6px 0 0;
+    font-family: var(--serif-body);
+    font-style: italic;
+    font-size: 0.75rem;
+    color: var(--ink);
+  }
+
+  .nav {
+    border-top: 1px solid var(--rule);
+    border-bottom: 2px solid var(--ink);
+    padding: 9px 0;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+
+  .nav a {
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 0.6875rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav a:hover { color: var(--navy); text-decoration: underline; }
+
+  /* ---------- Article ---------- */
+  article { padding: 28px 0 40px; }
+
+  .column {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .wide {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .kicker {
+    margin: 0 0 8px;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 0.625rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--navy);
+  }
+
+  .headline {
+    margin: 0 0 12px;
+    font-family: var(--serif-display);
+    font-weight: 800;
+    font-size: clamp(1.8rem, 4.6vw, 2.7rem);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+  }
+
+  .subtitle {
+    margin: 0;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule-light);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+
+  /* ---------- Main image ---------- */
+  figure { margin: 0; }
+
+  .placeholder {
+    background: var(--placeholder);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--sans);
+    font-size: 0.6875rem;
+    color: var(--navy);
+    text-align: center;
+  }
+
+  .hero-figure { margin-top: 26px; }
+  .hero-figure .placeholder { aspect-ratio: 466 / 262; }
+  .hero-figure img { display: block; width: 100%; height: auto; }
+
+  figcaption {
+    margin-top: 6px;
+    font-family: var(--sans);
+    font-size: 0.625rem;
+    color: var(--muted);
+  }
+  figcaption .source { color: #888; }
+
+  /* ---------- Body copy ---------- */
+  .intro { margin: 26px auto 0; }
+
+  .column p {
+  margin: 0 0 1.1em;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.intro p,
+.column > p:not(.kicker):not(.subtitle) {
+  text-align: justify;
+  hyphens: auto;
+}
+
+  .intro p::first-letter {
+    float: left;
+    font-family: var(--serif-display);
+    font-weight: 800;
+    font-size: 4rem;
+    line-height: 0.82;
+    padding: 7px 9px 0 0;
+    color: var(--navy);
+  }
+
+  h2.section-title {
+    margin: 34px 0 12px;
+    font-family: var(--serif-display);
+    font-weight: 700;
+    font-size: 1.3rem;
+    line-height: 1.3;
+  }
+
+  /* ---------- Pull quote ---------- */
+  .pullquote {
+    margin: 30px 0 0;
+    padding: 14px 0;
+    border-top: 2px solid var(--navy);
+    border-bottom: 1px solid var(--rule-light);
+  }
+
+  .column .pullquote p {
+    margin: 0;
+    font-family: var(--serif-display);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    color: var(--navy);
+  }
+
+  /* ---------- Author ---------- */
+  .author {
+    margin-top: 32px;
+    padding-top: 18px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .author .name {
+    margin: 0;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 0.75rem;
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    border-top: 2px solid var(--ink);
+    padding: 12px 0 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  footer .brand {
+    font-family: var(--serif-display);
+    font-weight: 700;
+    font-size: 0.8125rem;
+    color: var(--navy);
+  }
+
+  footer .meta {
+    font-family: var(--sans);
+    font-size: 0.625rem;
+    color: var(--muted);
+  }
+
+  /* ---------- Small screens ---------- */
+  @media (max-width: 600px) {
+    .page { padding: 0 18px; }
+    .topline { flex-direction: column; gap: 2px; }
+    .nav { gap: 18px; }
+    footer { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- Masthead -->
+  <header>
+    <div class="topline">
+      <span>December 20, 2026</span>
+      <span>Leiden University · MA International Relations</span>
+    </div>
+
+    <div class="masthead">
+      <h1>Understanding the EU as a Foreign Actor</h1>
+      <p class="tagline">Essays on Europe, trade and power</p>
+    </div>
+
+    <nav class="nav" aria-label="Main">
+      <a href="#">Blog</a>
+      <a href="#">Regulation</a>
+      <a href="#">EU External Action</a>
+      <a href="#">About</a>
+    </nav>
+  </header>
+
+  <!-- Post -->
+  <article>
+
+    <div class="column">
+      <p class="kicker">Trade Policy</p>
+      <h2 class="headline">Partner or soft empire? Who sets the rules for trade between the EU and Mercosur?</h2>
+      <p class="subtitle">The EU–Mercosur agreement was negotiated as a partnership, but the rules that weigh most on Mercosur exporters are set outside it.</p>
+    </div>
+
+    <figure class="wide hero-figure">
+      <img src="IMG/ORIGINA.JPG.jpeg" alt="The flags of Mercosur and the European Union on stage next to a speaker at a podium">
+      <figcaption>Ursula von der Leyen at the signing of the EU-Mercosur Partnership Agreement, Asunción, Paraguay, 17 January 2026.
+© European Union, 2026. Source: EC - Audiovisual Service <span class="source">/ Photo: Dati Bendo</span></figcaption>
+    </figure>
+
+    <div class="column">
+
+      <section class="intro">
+        <p>After more than 25 years of negotiations, the <a href="https://trade.ec.europa.eu/access-to-markets/en/content/eu-mercosur-partnership-agreement-and-interim-trade-agreement" target="_blank" rel="noopener noreferrer">Mercosur-European Union Agreement</a> was signed in January 2026 and entered into force on a provisional basis in May of that same year. However, even though the agreement is intended to simplify trade, the European Union continues to apply its own rules to products imported from around the world, including those from its preferential trading partners, such as Mercosur, through legislation such as the <a href="https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en" target="_blank" rel="noopener noreferrer">CBAM</a> (Carbon Border Adjustment Mechanism), which imposes a charge for carbon emissions generated during the production of certain goods imported by the EU, such as steel and aluminium, and the <a href="https://environment.ec.europa.eu/topics/forests/eu-deforestation-regulation-eudr_en" target="_blank" rel="noopener noreferrer">EUDR</a> (EU Deforestation Regulation), which requires proof that certain commodities do not come from deforested areas. These rules were not negotiated as part of the agreement. So the question remains: does the EU treat Mercosur as a trading partner, or does it exercise “soft imperialism” over it by imposing its rules from the outside?</p>
+      </section>
+
+      <h2 class="section-title">A partnership on paper</h2>
+
+      <p>According to the WTO, <a href="https://www.wto.org/english/tratop_e/region_e/region_e.htm" target="_blank" rel="noopener noreferrer">regional trade agreements</a> are “reciprocal preferential trade agreements between two or more partners” (WTO, n.d.). In the case of the Mercosur-EU agreement, once fully implemented, it will eliminate tariffs on 91% of EU exports to Mercosur and on 92% of Mercosur exports to the EU (European Commission, n.d.). However, the application, outside the agreement, of regulations that affect trade relations between the countries is inconsistent with what was negotiated: it is a unilateral decision. From the international trade law perspective, this is not prohibited, the WTO rules permit measures of this kind, when it is provided that they do not discriminate between countries. Thus, the European Union creating new rules is not a problem, but regulating production in other countries without recognizing the rules that already exist is questionable. For example, Brazil already has its own <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm" target="_blank" rel="noopener noreferrer">Forest Code</a> (Law No. 12,651/2012), which allows deforestation within certain limits. Even so, a product grown on land deforested after 2020 cannot enter the European market, even if that deforestation was authorized under Brazilian law (Regulation (EU) 2023/1115, Art. 3).</p>
+
+      <p>Returning to the Mercosur-EU agreement, with the negotiations back on the table during 2023 and 2024 (European Parliament, n.d.), the points of disagreement between the parties were addressed and a <a href="https://www.gov.br/mre/pt-br/assuntos/politica-externa-comercial-e-economica/agenda-de-negociacoes-externas/factsheet-acordo-de-parceria-mercosul-uniao-europeia" target="_blank" rel="noopener noreferrer">rebalancing mechanism</a> was incorporated (Ministry of Foreign Affairs of Brazil, 2026). The Brazilian government published a fact sheet to clarify the terms of the Mercosur-EU agreement and one of the highlights of this document, was that this mechanism offers protection to Mercosur exporters if EU internal measures undermine the effective use of the benefits obtained under the agreement (Ministry of Foreign Affairs of Brazil, 2026), implicitly expressing concern about how unilateral European measures could undermine the benefits of the trade agreement. The limitation of the rebalancing mechanism lies in the fact that, according to the European Commission, it neither suspends nor alters the EUDR and the CBAM (Fern, 2025). The mechanism offers compensation, but does not include partner countries in the creation of the rules that affect them. At the first meeting of the <a href="https://www.gov.br/mdic/pt-br/assuntos/noticias/2026/dezembro/reuniao-do-conselho-de-comercio-do-acordo-provisorio-de-comercio-mercosul-uniao-europeia-nota-conjunta-mre-mdic-mapa" target="_blank" rel="noopener noreferrer">Agreement’s Trade Council</a> on December 3, Brazil reiterated its concern regarding European measures that are affecting Brazilian steel and agricultural exports, stating that these measures are applied “contrary to the spirit of the agreement” (MRE, MDIC, and MAPA, 2026).</p>
+
+      <blockquote class="pullquote">
+        <p>“The mechanism offers compensation, but does not include partner countries in the creation of the rules that affect them.”</p>
+      </blockquote>
+
+      <h2 class="section-title">Civilian power or soft imperialism?</h2>
+
+      <p>Based on Hettne and Söderbaum (2005), we can analyze whether this relationship between the two blocs is one of partnership or of imposition. According to the authors, the difference between a partnership, which they call “civilian power”, and soft imperialism lies in whether negotiations are “carried out in a symmetric, dialogical way rather than by imposition” (Hettne and Söderbaum, 2005, p. 538). What is negotiated within the agreement is, in fact, what the two parties have agreed upon, but what happens outside of it borders on “soft imperialism,” defined by the authors as “soft power applied in a hard way” (p. 539), that is, the imposition of rules out of self-interest, without a dialogue aimed at reaching a consensus among the parties.</p>
+
+      <p>In light of the above, the EU’s initiative to promote issues such as sustainability, presenting itself as a <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex:52019DC0640" target="_blank" rel="noopener noreferrer">“global leader”</a> on climate and the environment (European Commission, 2019, p. 2), ultimately becomes a way for the EU to spread its values. Although the EU presents its values as universal, drawing on the principles of the UN Charter, which all UN member states have signed, the <a href="https://eur-lex.europa.eu/resource.html?uri=cellar:2bf140bf-a3f8-4ab2-b506-fd71826e6da6.0023.02/DOC_1&amp;format=PDF" target="_blank" rel="noopener noreferrer">Treaty on European Union</a> itself reveals their European origin: according to it, the bloc’s external action is guided by the principles that inspired “its own creation, development and enlargement”, which the EU “seeks to advance in the wider world” (Treaty on European Union, Art. 21(1)). While the <a href="https://unfccc.int/files/essential_background/convention/application/pdf/english_paris_agreement.pdf" target="_blank" rel="noopener noreferrer">sustainability goals</a> have been agreed upon by all UN member states, the criteria for meeting these goals have not been jointly defined, preserving each state’s sovereignty to decide how to meet them (Paris Agreement, 2015, Art. 4(2)). However, by assuming this “leadership,” the EU maintains the global objectives but determines on its own how to achieve them. In other words, through soft imperialism, the EU spreads a Eurocentric vision that is present in this type of regulation, which turns criteria defined in Brussels into a standard for the rest of the world. As Del Sarto (2016, cited in Hansen, 2025, p. 1424) argues, the EU acts as a <a href="https://onlinelibrary.wiley.com/doi/10.1111/jcms.13757" target="_blank" rel="noopener noreferrer">“normative empire,”</a> not only promoting broad values such as democracy and human rights, but also exporting rules, administrative practices, and economic governance on other states.</p>
+
+      <h2 class="section-title">Not every rule is an imposition, but someone pays</h2>
+
+      <p>This does not mean that every rule created by the EU is an imposition. In fact, when the EU acts on its own but recognizes another country’s rules, this creates legitimacy, what Scott and Rajamani (2012, pp. 469-470) call “contingent unilateralism.” The CBAM is an example of this, it charges for carbon emitted during the production of imported goods, but if the exporter has already paid a carbon price in their own country, that amount is deducted (Regulation (EU) 2023/956, Art. 9). On the other hand, the EUDR, does not accept the forestry laws of Mercosur countries, such as Brazil’s Forest Code, as sufficient proof that a product does not come from a deforested area. And even when there is this openness to cooperation and dialogue, in the end, the cost is still borne by developing countries, according to Böhringer et al. (2022, p. 27), measures of this kind implemented by wealthy countries “are likely to shift some of the burden of emissions pricing to poorer, developing countries”.</p>
+
+      <p>Sebastião and Luciano (2023, p. 228) describe the bloc as a complex phenomenon that “can only be scientifically addressed by multi and interdisciplinarity”. Law provides the basis for the EU’s actions, economics reveals the winners and losers, and international relations and history provide the historical context and the tools to understand current actions as an exercise of power. By integrating all these factors, it becomes clear that the EU’s actions are not driven by a single discipline, but rather by a variety of perspectives.</p>
+
+      <h2 class="section-title">Conclusion: who sets the rules?</h2>
+
+      <p>Although the Mercosur-European Union agreement was negotiated and constitutes a partnership between the parties, the European Union’s actions outside the agreement still dictate the rules of the trade relationship. In this sense, the European Union practices a form of soft imperialism, imposing its own rules to safeguard its own interests without developing them jointly with its partners, thereby spreading European values and perpetuating Eurocentrism through regulations and legislation. Ultimately, the consequences of these rules fall on developing countries, such as those in Mercosur, which must adapt, invest money, and comply with the EU’s requirements.</p>
+
+      <aside class="author" aria-label="About the author">
+        <p class="name">Letícia Pazzanese</p>
+      </aside>
+
+    </div>
+  </article>
+
+  <!-- Footer -->
+  <footer>
+    <span class="brand">Understanding the EU as a Foreign Actor</span>
+    <span class="meta">Leiden University · Course portfolio, 2026</span>
+  </footer>
+
+</div>
+
+</body>
+</html>
